@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "НОСТАЛЬГИЯ",
+  "scopeName": "source.nostalgia",
+  "patterns": [
+    { "include": "#meme-comments" },
+    { "include": "#cpp-comments" },
+    { "include": "#include-directive" },
+    { "include": "#strings" },
+    { "include": "#function-markers" },
+    { "include": "#control" },
+    { "include": "#new-commands" },
+    { "include": "#types" },
+    { "include": "#declarations" },
+    { "include": "#constants" },
+    { "include": "#operators" },
+    { "include": "#builtins" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "meme-comments": {
+      "patterns": [
+        {
+          "name": "comment.line.meme.nostalgia",
+          "match": "(?<!\\p{L})(?:мем|кек|лол|прикол|анекдот|шутка|мемчик):.*$"
+        },
+        {
+          "name": "comment.block.meme.nostalgia",
+          "begin": "(?<!\\p{L})(?:мем_начало|кек_начало)(?!\\p{L})",
+          "end": "(?<!\\p{L})(?:мем_конец|кек_конец)(?!\\p{L})",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.begin.nostalgia" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.end.nostalgia" }
+          }
+        }
+      ]
+    },
+    "cpp-comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.nostalgia",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.nostalgia",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "include-directive": {
+      "name": "meta.preprocessor.include.nostalgia",
+      "match": "^\\s*(67)\\b(?:[ \\t]+(<[^>\\r\\n]+>|\"[^\"\\r\\n]+\"|[A-Za-z0-9_./\\\\-]+))?",
+      "captures": {
+        "1": { "name": "keyword.control.directive.include.nostalgia" },
+        "2": { "name": "string.quoted.include.nostalgia" }
+      }
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.nostalgia",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.nostalgia", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.nostalgia",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.nostalgia", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "function-markers": {
+      "patterns": [
+        {
+          "match": "(?<!\\p{L})(нян[ \\t]+кот|нян_кот|функция|метод)(?!\\p{L})[ \\t]+([А-Яа-яЁёA-Za-z_][А-Яа-яЁёA-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.nostalgia" },
+            "2": { "name": "entity.name.function.nostalgia" }
+          }
+        },
+        {
+          "name": "storage.type.function.nostalgia",
+          "match": "(?<!\\p{L})(?:нян[ \\t]+кот|нян_кот|функция|метод)(?!\\p{L})"
+        }
+      ]
+    },
+    "control": {
+      "patterns": [
+        {
+          "name": "keyword.control.oracle.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])древний[ \\t]+оракул(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "invalid.illegal.forbidden.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:если|повторять)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "keyword.control.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:отнюдь|булочкассосиской|чайбутерброд|есличто|аесли|не_ага_ага|ага|73|иначе|не_ага|впрочем|80|пока|крути|вайл|42|для|фор|цикл|делай|ду|ломай|брейк|побег|продолжай|континью|верни|ретурн|назад|домой|переключатель|свич|случай|кейс|по_умолчанию|дефолт|прыгай|телепорт)(?![\\p{L}\\p{N}_$])"
+        }
+      ]
+    },
+    "new-commands": {
+      "patterns": [
+        {
+          "name": "keyword.control.input.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:Натыкано|КрыскаЛариска|Я художник|Подложить)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "support.type.mouse-button.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:левая кнопка|правая кнопка|левая|правая)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "support.function.draw.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:круг|квадрат|прямоугольник)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "keyword.control.window.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:Окошко|ЗакрытьОкно|Красить|Залить|Заполнить|Шар|Черта|Надпись|Показать|Живо|Нажата|СоздамХомяка|НарисуюХомяков|ХомякНажат|Сон|ВТекст)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "support.type.color.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:красный|зелёный|зеленый|синий|голубой|белый|чёрный|черный|жёлтый|желтый|серый|оранжевый|фиолетовый|розовый|коричневый|бирюзовый)(?![\\p{L}\\p{N}_$])"
+        },
+        {
+          "name": "constant.language.key.nostalgia",
+          "match": "(?<![\\p{L}\\p{N}_$])(?:стрелка_вверх|стрелка_вниз|стрелка_влево|стрелка_вправо|эскейп|пробел)(?![\\p{L}\\p{N}_$])"
+        }
+      ]
+    },
+    "types": {
+      "name": "storage.type.nostalgia",
+      "match": "(?<![\\p{L}\\p{N}_$])(?:плохо|инт|целое|картошка|462|дабл|дробь|двойной|882|поплавок|флоат|буква|чар|символ|данет|буль|флаг|логика|строка|стринг|текст|пустота|вайд|сам_себе|авто|константа|не_трогай|замок|констэкспр|длинный|лонг|короткий|шорт|беззнак|статик|неподвижный|инлайн|виртуальный|фантом|перекрой|летучий|шаблон|темплейт|тип_имя|перечисление|объединение|друг|явный)(?![\\p{L}\\p{N}_$])"
+    },
+    "declarations": {
+      "name": "keyword.other.nostalgia",
+      "match": "(?<!\\p{L})(?:класс|структура|коробка|публично:|для_всех:|приватно:|для_своих:|защищено:|пространство|неймспейс|мир|юзай|пользуйся|пробуй|попробуй_ка|лови|поймай|бросай|кинь|размер|это|оператор|создай|нью|удали|делит)(?!\\p{L})"
+    },
+    "constants": {
+      "name": "constant.language.nostalgia",
+      "match": "(?<![\\p{L}\\p{N}_$])(?:истина|правда|тру|да|ложь|неправда|фолс|нет|нульптр|пусто|нуль)(?![\\p{L}\\p{N}_$])"
+    },
+    "operators": {
+      "name": "keyword.operator.nostalgia",
+      "match": "(?<![\\p{L}\\p{N}_$])(?:старшийбрат|младшийбрат|близнец|неть|выше|ниже|не_равно|больше_или|меньше_или|плюс|минус|умножь|раздели|остаток|равно|больше|меньше|или|и)(?![\\p{L}\\p{N}_$])"
+    },
+    "builtins": {
+      "name": "support.function.nostalgia",
+      "match": "(?<!\\p{L})(?:главная|бабушка|точка_входа|печать|выведи|кот|мяу|пиши|вывод|ввод|прочитай|пес|считай|конец_строки|перевод_строки|энда|стандарт::|вектор|пара|карта|множество|гетлайн|утверждай)(?!\\p{L})"
+    },
+    "numbers": {
+      "name": "constant.numeric.nostalgia",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    }
+  }
+}

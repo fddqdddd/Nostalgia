@@ -1,0 +1,14 @@
+{
+  "iconDefinitions": {
+    "nos_trollface": {
+      "iconPath": "./trollface.svg"
+    }
+  },
+  "fileExtensions": {
+    "nos": "nos_trollface"
+  },
+  "languageIds": {
+    "nostalgia": "nos_trollface"
+  },
+  "file": "nos_trollface"
+}

@@ -1,0 +1,25 @@
+# Сборочные артефакты
+*.exe
+*.cpp
+*.obj
+*.o
+!installer/main.cpp
+
+# Временные файлы
+_all.*
+_rewrite.ps1
+_bom2.ps1
+_fixbom.ps1
+_enc.ps1
+_build.ps1
+_show.ps1
+oracul-debug.*
+
+# Локальные настройки/мусор
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Сгенерированная справка (локальный артефакт)
+НОСТАЛЬГИЯ-команды.txt

@@ -1,0 +1,54 @@
+{
+  "name": "nostalgia-language",
+  "displayName": "НОСТАЛЬГИЯ (.nos)",
+  "description": "Подсветка синтаксиса и иконка тролфейса для мемного C++ — языка НОСТАЛЬГИЯ",
+  "version": "1.2.0",
+  "publisher": "nostalgia",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "nostalgia",
+        "aliases": [
+          "НОСТАЛЬГИЯ",
+          "nostalgia",
+          "nos"
+        ],
+        "extensions": [
+          ".nos"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nostalgia",
+        "scopeName": "source.nostalgia",
+        "path": "./syntaxes/nostalgia.tmLanguage.json",
+        "fileTypes": [
+          "nos"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "nostalgia",
+        "path": "./snippets/nostalgia.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "nostalgia-icons",
+        "label": "НОСТАЛЬГИЯ: тролфейс",
+        "path": "./icons/nostalgia-icon-theme.json"
+      }
+    ]
+  }
+}
